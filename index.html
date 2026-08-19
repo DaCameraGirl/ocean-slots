@@ -176,9 +176,9 @@
 
   <div class="machine">
     <div class="reel-window">
-      <div class="reel" id="r0">🐚</div>
-      <div class="reel" id="r1">🐠</div>
-      <div class="reel" id="r2">💎</div>
+      <div class="reel" id="r0">🧜‍♀️</div>
+      <div class="reel" id="r1">🔱</div>
+      <div class="reel" id="r2">🦈</div>
     </div>
     <div id="winBanner"></div>
   </div>
@@ -200,7 +200,7 @@
   <div class="payouts">
     <h3>🏆 PAYOUT TABLE – 3 in a row</h3>
     <table class="ptable" id="payoutTable"></table>
-    <div style="text-align:center;color:#6ecbe4;font-size:.78rem;margin-top:6px">Any 2 pearls 💎💎 = 2× bet · All different = lose</div>
+    <div style="text-align:center;color:#6ecbe4;font-size:.78rem;margin-top:6px">Any 2 Neptune 🔱🔱 = 2× bet · All different = lose</div>
   </div>
 
   <footer>Tide & Treasure • made for DaCameraGirl • balance saves locally • <a href="#" id="resetLink">reset $500</a></footer>
@@ -212,8 +212,9 @@ const SYMBOLS = [
   {e:'🐚', name:'Conch',   weight:30, payout:3},
   {e:'🦀', name:'Crab',    weight:25, payout:5},
   {e:'🐠', name:'Tropic Fish', weight:20, payout:10},
-  {e:'🦈', name:'Shark',   weight:14, payout:25},
-  {e:'💎', name:'Pearl',   weight:6,  payout:100},
+  {e:'🧜‍♀️', name:'Mermaid', weight:14, payout:20},
+  {e:'🦈', name:'Shark',   weight:8,  payout:40},
+  {e:'🔱', name:'Neptune', weight:4,  payout:100},
 ];
 const BETS = [1,5,10,25,50];
 
@@ -316,8 +317,8 @@ function finish(res){
     mult = a.payout;
     msg = `🌊 ${a.name.toUpperCase()} JACKPOT! 🌊`;
   } else {
-    const pearls = res.filter(r=>r.e==='💎').length;
-    if(pearls >= 2){ mult = 2; msg = '✨ Double Pearl! ✨'; }
+    const neptunes = res.filter(r=>r.e==='🔱').length;
+    if(neptunes >= 2){ mult = 2; msg = '✨ Double Neptune! ✨'; }
   }
   if(mult>0){
     lastWin = bet * mult;
