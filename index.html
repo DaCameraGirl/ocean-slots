@@ -86,10 +86,22 @@
     display:flex;align-items:center;justify-content:center;
     font-size:4.1rem;
     box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 0 20px rgba(0,220,255,.07);
-    transition:transform .08s;
+    transition:transform .12s;
     user-select:none;
+    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif;
+    will-change:contents;
   }
-  .reel.spinning{filter:blur(1.2px) brightness(1.08); transform:scaleY(1.035);}
+  .reel.spinning{
+    transform:scaleY(1.02);
+    opacity:.92;
+  }
+  .reel.spinning span{
+    animation:reelShake .07s linear infinite;
+  }
+  @keyframes reelShake{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(2px)}
+  }
   #winBanner{
     text-align:center;min-height:2.1em;margin-top:12px;
     font-size:1.15rem;font-weight:700;color:var(--gold);
@@ -276,20 +288,22 @@ async function spin(){
   updateUI(); save();
   $('winBanner').textContent = ''; $('winBanner').classList.remove('big');
 
-  // roll each reel with staggered stop
+  // roll each reel with staggered stop — slowed down, no blur glitch
   const results = [pick(),pick(),pick()];
-  const stops = [520, 860, 1180];
+  const stops = [1100, 1500, 1900];
+  const timers = [];
   reels.forEach((el, i)=>{
     el.classList.add('spinning');
     let t = setInterval(()=>{
       const r = pick(); el.textContent = r.e;
-      if(i===0) beep(260+Math.random()*60, .035,'sine',.055);
-    }, 58);
+      if(i===0) beep(260+Math.random()*40, .028,'sine',.04);
+    }, 85);
+    timers[i] = t;
     setTimeout(()=>{
-      clearInterval(t);
+      clearInterval(timers[i]);
       el.classList.remove('spinning');
       el.textContent = results[i].e;
-      beep(320+i*50,.09,'triangle',.14);
+      beep(320+i*50,.1,'triangle',.13);
       if(i===2) finish(results);
     }, stops[i]);
   });
@@ -322,7 +336,7 @@ function finish(res){
 }
 
 $('spinBtn').onclick = spin;
-document.addEventListener('keydown',e=>{ if(e.code==='Space'){e.preventDefault(); spin()} });
+document.addEventListener('keydown',e=>{ if(e.code==='Space' && !e.repeat){e.preventDefault(); spin()} });
 
 $('resetLink').onclick = e=>{
   e.preventDefault();
